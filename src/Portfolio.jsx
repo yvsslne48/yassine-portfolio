@@ -29,10 +29,10 @@ const Portfolio = () => {
       { name: 'HTML', levelText: 'Intermediate', levelValue: 90 },
       { name: 'CSS', levelText: 'Intermediate', levelValue: 85 },
       { name: 'JavaScript', levelText: 'Intermediate', levelValue: 70 },
-      // { name: 'React', levelText: 'Intermediate', levelValue: 50 },
+      { name: 'React', levelText: 'Intermediate', levelValue: 50 },
       { name: 'Tailwind CSS', levelText: 'Intermediate', levelValue: 70 },
       { name: 'Bootstrap', levelText: 'Intermediate', levelValue: 70 },
-      { name: 'Angular', levelText: 'Beginner', levelValue: 40 }
+      // { name: 'Angular', levelText: 'Beginner', levelValue: 40 }
     ],
     backend: [
       { name: 'PHP (Symfony)', levelText: 'Intermediate', levelValue: 80 },
@@ -183,6 +183,38 @@ const Portfolio = () => {
         'Admin Dashboard',
         'Teacher Workspace',
         'Student Dashboard'
+      ]
+    },
+//ALGOLUS PROJECT
+    {
+      title: 'Algolus ERP — AlgoAcademy',
+      subtitle: 'Multi-Tenant SaaS for School Management',
+      type: 'Internship — Algolus Agency (Jul–Sep 2026)',
+      description: 'AlgoAcademy is a multi-tenant SaaS platform that lets several schools run on the same application while keeping their data fully isolated. Built full stack in a monorepo (Symfony API + React app): student, teacher, level, subject and room management, granular role-based permissions, asynchronous Excel/CSV student import, and JWT authentication with session revocation.',
+      features: [
+        'Multi-tenant architecture — one shared database, strict per-school data isolation',
+        'Super admin console — school (tenant) creation, suspension & monitoring',
+        'Student management — guardians, documents, archiving & status lifecycle',
+        'Asynchronous Excel/CSV import with row validation & duplicate detection (Symfony Messenger)',
+        'Granular roles & permissions with Symfony Voters, scoped per school center',
+        'JWT authentication with session revocation, password reset & login rate limiting',
+        'Referential data — academic years, levels, subjects, rooms & school settings',
+        'Docker Compose environment, GitHub Actions CI & code reviews'
+      ],
+      technologies: ['Symfony 7.4', 'API Platform 4', 'PHP 8.3', 'React 19', 'TypeScript', 'MySQL 8.4', 'JWT', 'Docker', 'GitHub Actions'],
+      live: null,
+      github: null,
+      images: [
+        'images/algolus-login.png',
+        'images/algolus-dashboard.png',
+        'images/import-student.png',
+        'images/algolus-apprenant.png'
+      ],
+      imageLabels: [
+        'Authentication Interface',
+        'School tenant Dashboard',
+        'Student Management & Import',
+        'lists of learners'
       ]
     },
   ];

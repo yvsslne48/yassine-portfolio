@@ -42,10 +42,6 @@
     font-feature-settings: 'ss01', 'cv11';
   }
 
-  section[id] {
-    scroll-margin-top: 6rem;
-  }
-
   ::selection {
     background: rgb(var(--accent) / 0.25);
   }

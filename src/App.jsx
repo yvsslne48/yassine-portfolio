@@ -6,6 +6,7 @@ import { ScrollProgress } from './components/layout/ScrollProgress.jsx';
 import { About } from './components/sections/About.jsx';
 import { Hero } from './components/sections/Hero.jsx';
 import { Journey } from './components/sections/Journey.jsx';
+import { Projects } from './components/sections/Projects.jsx';
 import { Skills } from './components/sections/Skills.jsx';
 import { Marquee } from './components/ui/Marquee.jsx';
 import { marqueeItems } from './data/skills.js';
@@ -29,6 +30,7 @@ export default function App() {
         <About />
         <Journey />
         <Skills />
+        <Projects />
       </main>
       <Footer />
       <BackToTop />

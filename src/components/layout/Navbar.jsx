@@ -99,7 +99,7 @@ export function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: EASE, delay: 0.15 }}
         className={cn(
-          'container-page flex items-center justify-between gap-4 transition-[padding] duration-500 ease-out-expo',
+          'container-page relative flex items-center justify-between gap-4 transition-[padding] duration-500 ease-out-expo',
           scrolled ? 'pt-3' : 'pt-5',
         )}
       >

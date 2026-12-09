@@ -154,9 +154,10 @@ export const projects = [
     technologies: ['Java', 'Android', 'TCP/IP', 'Socket programming'],
     links: { github: 'https://github.com/yvsslne48/SOCKET_ANDROID' },
     images: [
-      { src: '/images/desktop-screenshot.png', label: 'Desktop app' },
-      { src: '/images/mobile-screenshot.jpg', label: 'Android sign-in' },
-      { src: '/images/messaging-screenshot-desk.png', label: 'Conversation' },
+      // `position` keeps the app window (top-left of a full-desktop capture) in the cropped cover.
+      { src: '/images/messaging-screenshot-desk.png', label: 'Desktop client — live conversation', position: 'left top' },
+      { src: '/images/mobile-screenshot.jpg', label: 'Android client — sign-in' },
+      { src: '/images/desktop-screenshot.png', label: 'Desktop client — server connection', position: 'left top' },
     ],
   },
   {

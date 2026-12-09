@@ -1,7 +1,7 @@
 export const languages = [
-  { name: 'Arabic', native: 'العربية', level: 'Native', detail: 'Mother tongue', score: 5 },
-  { name: 'French', native: 'Français', level: 'Fluent', detail: 'Spoken and written', score: 4 },
-  { name: 'English', native: 'English', level: 'B1', detail: 'Certified by ALC Oujda', score: 3 },
+  { name: 'Arabic', native: 'العربية', lang: 'ar', level: 'Native', detail: 'Mother tongue', score: 5 },
+  { name: 'French', native: 'Français', lang: 'fr', level: 'Fluent', detail: 'Spoken and written', score: 4 },
+  { name: 'English', native: 'English', lang: 'en', level: 'B1', detail: 'Certified by ALC Oujda', score: 3 },
 ];
 
 export const interests = [

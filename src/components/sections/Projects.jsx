@@ -81,7 +81,7 @@ export function Projects() {
         </div>
 
         <Reveal className="mt-14">
-          <motion.ul layout className="grid gap-6 md:grid-cols-2">
+          <motion.ul layout className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((project) => (
                 <motion.li

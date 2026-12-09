@@ -3,7 +3,8 @@ export const EASE = [0.22, 1, 0.36, 1];
 
 export const SPRING = { type: 'spring', stiffness: 380, damping: 32 };
 
-export const VIEWPORT = { once: true, margin: '-80px' };
+// Bottom inset only: a side inset hides narrow elements that sit next to the page padding.
+export const VIEWPORT = { once: true, margin: '0px 0px -80px 0px' };
 
 export function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;

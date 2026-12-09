@@ -1,6 +1,6 @@
 import { animate, useInView, useReducedMotion } from 'motion/react';
 import { useEffect, useRef } from 'react';
-import { EASE } from '../../lib/motion.js';
+import { EASE, VIEWPORT } from '../../lib/motion.js';
 
 /**
  * Counts from 0 to `to` the first time it is seen. `suffix` sits inline in
@@ -8,7 +8,7 @@ import { EASE } from '../../lib/motion.js';
  */
 export function CountUp({ to, suffix, unit, duration = 1.6, className }) {
   const numberRef = useRef(null);
-  const inView = useInView(numberRef, { once: true, margin: '-40px' });
+  const inView = useInView(numberRef, VIEWPORT);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {

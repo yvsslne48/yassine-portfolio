@@ -152,7 +152,7 @@ export function Hero() {
 
           <motion.dl variants={rise} className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-line pt-8 sm:gap-8">
             {stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse">
+              <div key={stat.label} className="flex flex-col-reverse justify-end">
                 <dt className="mt-2 text-xs leading-snug text-muted sm:text-sm">{stat.label}</dt>
                 <dd className="text-3xl font-semibold tracking-tight sm:text-4xl">
                   <CountUp to={stat.value} suffix={stat.suffix} unit={stat.unit} />

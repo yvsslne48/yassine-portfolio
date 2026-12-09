@@ -3,6 +3,12 @@ import { BackToTop } from './components/layout/BackToTop.jsx';
 import { Footer } from './components/layout/Footer.jsx';
 import { Navbar } from './components/layout/Navbar.jsx';
 import { ScrollProgress } from './components/layout/ScrollProgress.jsx';
+import { About } from './components/sections/About.jsx';
+import { Hero } from './components/sections/Hero.jsx';
+import { Journey } from './components/sections/Journey.jsx';
+import { Skills } from './components/sections/Skills.jsx';
+import { Marquee } from './components/ui/Marquee.jsx';
+import { marqueeItems } from './data/skills.js';
 
 export default function App() {
   return (
@@ -15,7 +21,15 @@ export default function App() {
       </a>
       <ScrollProgress />
       <Navbar />
-      <main id="main" className="overflow-x-clip" />
+      <main id="main" className="overflow-x-clip">
+        <Hero />
+        <div className="border-y border-line bg-surface/40 py-5">
+          <Marquee items={marqueeItems} />
+        </div>
+        <About />
+        <Journey />
+        <Skills />
+      </main>
       <Footer />
       <BackToTop />
     </MotionConfig>

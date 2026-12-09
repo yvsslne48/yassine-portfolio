@@ -86,6 +86,14 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
+      {/* Content fades out under the floating bar once the page is scrolled. */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-bg via-bg/80 to-transparent transition-opacity duration-500',
+          scrolled && !menuOpen ? 'opacity-100' : 'opacity-0',
+        )}
+      />
       <motion.div
         initial={{ y: -28, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}

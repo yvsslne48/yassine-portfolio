@@ -2,7 +2,162 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: 250 250 247;
+    --surface: 255 255 255;
+    --surface-2: 243 243 238;
+    --line: 226 226 219;
+    --fg: 17 20 24;
+    --muted: 75 82 92;
+    --subtle: 104 111 121;
+    --accent: 4 120 87;
+    --accent-2: 14 116 144;
+    --on-accent: 255 255 255;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg: 6 8 11;
+    --surface: 12 15 20;
+    --surface-2: 19 23 30;
+    --line: 34 39 49;
+    --fg: 237 240 244;
+    --muted: 156 164 176;
+    --subtle: 120 128 141;
+    --accent: 52 211 153;
+    --accent-2: 34 211 238;
+    --on-accent: 3 22 15;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-3 text-sm font-medium transition duration-300 ease-out-expo;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-on-accent shadow-glow hover:-translate-y-0.5 hover:shadow-glow-lg;
+  }
+
+  .btn-secondary {
+    @apply border border-line bg-surface/70 text-fg backdrop-blur hover:-translate-y-0.5 hover:border-accent/60;
+  }
+
+  .btn-ghost {
+    @apply text-muted hover:text-fg;
+  }
+
+  .card {
+    @apply rounded-3xl border border-line bg-surface/80;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-surface-2/80 px-3 py-1 font-mono text-[11px] tracking-wide text-muted;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-subtle;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(to right, rgb(var(--line) / 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--line) / 0.6) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, #000 25%, transparent 75%);
+  }
+
+  /* Pointer-following glow; SpotlightCard sets --x / --y. */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight::before,
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .spotlight::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(480px circle at var(--x, 50%) var(--y, 50%), rgb(var(--accent) / 0.09), transparent 45%);
+  }
+
+  .spotlight::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgb(var(--accent) / 0.6), transparent 40%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Theme switch: a circle grows from the toggle (see useTheme). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-aurora,
+  .animate-spin-slow,
+  .animate-ping,
+  .animate-shine {
+    animation: none !important;
+  }
 }

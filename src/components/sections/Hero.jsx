@@ -1,15 +1,23 @@
 import { motion } from 'motion/react';
 import { ArrowRight, Download, MapPin } from 'lucide-react';
+import { useState } from 'react';
 import { profile, stats } from '../../data/profile.js';
 import { EASE } from '../../lib/motion.js';
 import { cn } from '../../lib/utils.js';
 import { CountUp } from '../ui/CountUp.jsx';
 import { SocialLinks } from '../ui/SocialLinks.jsx';
 
+const INTRO_DELAY = 0.25;
+const INTRO_STAGGER = 0.09;
+
 const intro = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } },
+  show: { transition: { staggerChildren: INTRO_STAGGER, delayChildren: INTRO_DELAY } },
 };
+
+// The stats row is the 7th item of the intro; its numbers count once the row
+// has begun to fade in, not while it is still invisible (seconds after mount).
+const STATS_COUNT_AT = INTRO_DELAY + 6 * INTRO_STAGGER + 0.15;
 
 const rise = {
   hidden: { opacity: 0, y: 24 },
@@ -97,6 +105,8 @@ function Portrait() {
 }
 
 export function Hero() {
+  const [countStartAt] = useState(() => performance.now() + STATS_COUNT_AT * 1000);
+
   return (
     <section id="home" className="relative isolate flex min-h-[100svh] items-center pb-20 pt-32 sm:pt-36">
       <Backdrop />
@@ -155,7 +165,7 @@ export function Hero() {
               <div key={stat.label} className="flex flex-col-reverse justify-end">
                 <dt className="mt-2 text-xs leading-snug text-muted sm:text-sm">{stat.label}</dt>
                 <dd className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                  <CountUp to={stat.value} suffix={stat.suffix} unit={stat.unit} />
+                  <CountUp to={stat.value} suffix={stat.suffix} unit={stat.unit} startAt={countStartAt} />
                 </dd>
               </div>
             ))}

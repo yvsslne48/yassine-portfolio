@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Download, FileText, Menu, Moon, Sun, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { navSections, profile } from '../../data/profile.js';
 import { useActiveSection } from '../../hooks/useActiveSection.js';
+import { useInertSiblings } from '../../hooks/useInertSiblings.js';
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll.js';
 import { useTheme } from '../../hooks/useTheme.js';
 import { EASE, SPRING, scrollToSection } from '../../lib/motion.js';
@@ -51,7 +52,10 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef(null);
   useLockBodyScroll(menuOpen);
+  // Keyboard focus and screen readers stay in the open menu, not the page hidden behind it.
+  useInertSiblings(headerRef, menuOpen);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -85,7 +89,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
       {/* Content fades out under the floating bar once the page is scrolled. */}
       <div
         aria-hidden="true"

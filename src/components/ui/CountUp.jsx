@@ -1,12 +1,13 @@
 import { animate, useInView, useReducedMotion } from 'motion/react';
 import { useEffect, useRef } from 'react';
-import { EASE, VIEWPORT } from '../../lib/motion.js';
+import { EASE, secondsUntil, VIEWPORT } from '../../lib/motion.js';
 
 /**
- * Counts from 0 to `to` the first time it is seen. `suffix` sits inline in
- * the accent colour ("+"), `unit` sits smaller beside it ("months").
+ * Counts from 0 to `to` the first time it is seen, and not before `startAt`
+ * (a performance.now() time) when its row is still fading in. `suffix` sits
+ * inline in the accent colour ("+"), `unit` sits smaller beside it ("months").
  */
-export function CountUp({ to, suffix, unit, duration = 1.6, className }) {
+export function CountUp({ to, suffix, unit, duration = 1.6, startAt, className }) {
   const numberRef = useRef(null);
   const inView = useInView(numberRef, VIEWPORT);
   const reduceMotion = useReducedMotion();
@@ -20,13 +21,14 @@ export function CountUp({ to, suffix, unit, duration = 1.6, className }) {
     }
     const controls = animate(0, to, {
       duration,
+      delay: secondsUntil(startAt, performance.now()),
       ease: EASE,
       onUpdate: (value) => {
         node.textContent = String(Math.round(value));
       },
     });
     return () => controls.stop();
-  }, [inView, to, duration, reduceMotion]);
+  }, [inView, to, duration, startAt, reduceMotion]);
 
   return (
     <span className={className}>

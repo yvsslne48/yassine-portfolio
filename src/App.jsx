@@ -1,0 +1,23 @@
+import { MotionConfig } from 'motion/react';
+import { BackToTop } from './components/layout/BackToTop.jsx';
+import { Footer } from './components/layout/Footer.jsx';
+import { Navbar } from './components/layout/Navbar.jsx';
+import { ScrollProgress } from './components/layout/ScrollProgress.jsx';
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
+      >
+        Skip to content
+      </a>
+      <ScrollProgress />
+      <Navbar />
+      <main id="main" className="overflow-x-clip" />
+      <Footer />
+      <BackToTop />
+    </MotionConfig>
+  );
+}

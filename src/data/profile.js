@@ -39,7 +39,7 @@ export const contact = {
 };
 
 export const stats = [
-  { value: 3, suffix: 'months', label: 'Full-stack internship on a SaaS platform' },
+  { value: 3, unit: 'months', label: 'Full-stack internship on a SaaS platform' },
   { value: 6, label: 'Projects — professional, academic & personal' },
   { value: 20, suffix: '+', label: 'Technologies across my stack' },
 ];

@@ -1,9 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yassine Amrani | Portfolio</title>
+    <title>Yassine Amrani — Full-stack Developer</title>
+    <meta
+      name="description"
+      content="Yassine Amrani, final-year computer engineering student at EHEIM Oujda and full-stack developer (Symfony, API Platform, React, TypeScript). Open to a PFE internship from February 2027."
+    />
+    <meta name="author" content="Yassine Amrani" />
+    <meta name="theme-color" content="#06080b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Yassine Amrani — Full-stack Developer" />
+    <meta
+      property="og:description"
+      content="Final-year computer engineering student at EHEIM Oujda. Symfony, API Platform, React, TypeScript. Open to a PFE internship from February 2027."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Apply the saved theme before first paint (dark by default).
+      (function () {
+        try {
+          var light = localStorage.getItem('theme') === 'light';
+          document.documentElement.classList.toggle('dark', !light);
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', light ? '#fafaf7' : '#06080b');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
